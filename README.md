@@ -4,7 +4,7 @@ This repository is my UH Hilo TCBES master's thesis code, and the 2026 refit tha
 
 For each species in a region, the original work fits a set of 20 occupancy models (psi for presence, p for detection) in RPresence and then model-averages them. I wrote those scripts in 2020 and 2021 and ran them by stepping through them in RStudio, picking input files with `file.choose()`.
 
-This repository is private. The files under `data/` are NOAA CREP survey records. I am keeping the archive private for that reason, and I am not adding a license.
+The files under `data/` are NOAA CREP survey records.
 
 ## What each folder holds
 
@@ -132,3 +132,7 @@ Versions below are only the ones written in the provided files.
 ## Checksums
 
 `refit_check/scripts_original/SHA256SUMS.txt` is the SHA-256 list for the scripts in that folder. When I assembled this repository I ran `sha256sum -c` on that file from `refit_check/`. Each named file reported OK: `MARIANA.R`, `NWHI_Base_R-Code.txt`, `NWHI_MERGE.R`, `NWHI_RUN_25AUG2020.R`, `PRIA_CODE.R`, and `Samoa_Code_Run.txt`.
+
+## License
+
+The code is under the MIT license (see `LICENSE`). The data are NOAA's (see `DATA_NOTICE.md`).

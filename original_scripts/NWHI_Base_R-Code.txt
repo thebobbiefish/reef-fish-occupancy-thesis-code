@@ -1,0 +1,69 @@
+## =============================================================================
+## Original thesis file copied from drive/code/NWHI_Base_R-Code.txt
+## Purpose : Base NWHI per-species occupancy code template (repeat for each species).
+## Packages: library() calls were not found in the opening of the file.
+## Paths   : historical paths (for example file.choose() or C:/Users/...) are left as they were.
+##           This copy was not rewritten to use THESIS_DIR.
+##           This is a portable copy; the original file was not changed.
+## =============================================================================
+######## Starting with ABAB I need to repeat the code for each species. ###############################################
+######## So the first will be ABAB then the next needs to be ABSO..etc  ###############################################
+######## Windows requires the case be the same as the original code     ###############################################
+######## due to the file names it is setting as the working directory.  ###############################################
+
+
+
+##############################################################################################################################################################################################################################
+
+setwd("C:/Users/suare/Desktop/Occupation Modeling/Species/NWHI_Species/ABAB")
+getwd()
+
+abab_count<-read.csv("ABAB_count.csv")
+
+abab_count<-data.frame(abab_count,row.names = 1)
+
+abab<-createPao(data=abab_count,unitcov=hab,survcov=obs)
+
+is.pao(abab)
+
+names(abab)
+class(abab)
+
+abab$unitcov
+abab$survcov
+
+mod1_abab<-occMod(model=list(psi~1,p~1),data=abab,type="so")
+mod2_abab<-occMod(model=list(psi~Lat,p~1),data=abab,type="so")
+mod3_abab<-occMod(model=list(psi~Long,p~1),data=abab,type="so")
+mod4_abab<-occMod(model=list(psi~Lat+Long,p~1),data=abab,type="so")
+mod5_abab<-occMod(model=list(psi~Hab,p~1),data=abab,type="so")
+mod6_abab<-occMod(model=list(psi~Hab+Depth,p~1),data=abab,type="so")
+mod7_abab<-occMod(model=list(psi~Lat+Long+Hab+Depth,p~1),data=abab,type="so")
+mod8_abab<-occMod(model=list(psi~1,p~HC+MA+CCA+SAND+OTHER),data=abab,type="so")
+mod9_abab<-occMod(model=list(psi~1,p~D1_exp+D2_exp),data=abab,type="so")
+mod10_abab<-occMod(model=list(psi~1,p~D1_HC+D1_MA+D1_CCA+D1_SAND+D1_OTHER+D2_HC+D2_MA+D2_CCA+D2_SAND+D2_OTHER),data=abab,type="so")
+mod11_abab<-occMod(model=list(psi~1,p~D1_HC+D1_MA+D1_CCA+D1_SAND+D1_OTHER+D2_HC+D2_MA+D2_CCA+D2_SAND+D2_OTHER+D1_exp+D2_exp),data=abab,type="so")
+mod12_abab<-occMod(model=list(psi~1,p~Effort),data=abab,type="so")
+mod13_abab<-occMod(model=list(psi~1,p~D1_HC+D1_MA+D1_CCA+D1_SAND+D1_OTHER+D2_HC+D2_MA+D2_CCA+D2_SAND+D2_OTHER+D1_exp+D2_exp+Effort),data=abab,type="so")
+mod14_abab<-occMod(model=list(psi~Lat+Long+Hab,p~D1_HC+D1_MA+D1_CCA+D1_SAND+D1_OTHER+D2_HC+D2_MA+D2_CCA+D2_SAND+D2_OTHER+Effort),data=abab,type="so")
+mod15_abab<-occMod(model=list(psi~Lat+Long+Depth,p~D1_exp+D2_exp+Effort),data=abab,type="so")
+mod16_abab<-occMod(model=list(psi~Lat+Long+Hab+Depth,p~D1_HC+D1_MA+D1_CCA+D1_SAND+D1_OTHER+D2_HC+D2_MA+D2_CCA+D2_SAND+D2_OTHER+D1_exp+D2_exp),data=abab,type="so")
+mod17_abab<-occMod(model=list(psi~Lat+Long+Hab+Depth,p~Effort),data=abab,type="so")
+mod18_abab<-occMod(model=list(psi~Lat+Long+Hab,p~D1_HC+D1_MA+D1_CCA+D1_SAND+D1_OTHER+D2_HC+D2_MA+D2_CCA+D2_SAND+D2_OTHER+D1_exp+D2_exp+Effort),data=abab,type="so")
+mod19_abab<-occMod(model=list(psi~Hab+Depth,p~D1_HC+D1_MA+D1_CCA+D1_SAND+D1_OTHER+D2_HC+D2_MA+D2_CCA+D2_SAND+D2_OTHER),data=abab,type="so")
+mod20_abab<-occMod(model=list(psi~Lat+Long+Hab+Depth,p~D1_HC+D1_MA+D1_CCA+D1_SAND+D1_OTHER+D2_HC+D2_MA+D2_CCA+D2_SAND+D2_OTHER+D1_exp+D2_exp+Effort+HC+MA+CCA+SAND+OTHER),data=abab,type="so")
+
+abab_models<-list(mod1_abab,mod2_abab,mod3_abab,mod4_abab,mod5_abab,mod6_abab,mod7_abab,mod8_abab,mod9_abab,mod10_abab,mod11_abab,mod12_abab,mod13_abab,mod14_abab,mod15_abab,mod16_abab,mod17_abab,mod18_abab,mod19_abab,mod20_abab)
+abab_results<-createAicTable(abab_models)
+summary(abab_results)
+capture.output(abab_results,file="nwhi_abab.txt")
+
+write.table((abab_results[["table"]]),file = "nwhi_abab_AICTable.csv",sep = ",")
+
+abab.psi.ma<-modAvg(aic.tab=abab_results,param="psi",index = 1:nrow(abab_results$table),conf = 0.95,predict = F,global_nwhi)
+abab.p.ma<-modAvg(aic.tab=abab_results,param="p",index = 1:nrow(abab_results$table),conf = 0.95,predict = F,global_nwhi)
+
+write.table(abab.psi.ma,file="nwhi_abab_psi.csv",sep=",")
+write.table(abab.p.ma,file="nwhi_abab_p.csv",sep=",")
+
+################################################################################################################################################################################################################

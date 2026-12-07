@@ -1,0 +1,16 @@
+item,thesis_value,rerun_value,result,note
+Total sites,"4,282 (Table 1)","4,284 = 699 PRIA + 1,009 Marianas + 903 Samoa + 539 NWHI + 1,134 MHI (unit rows in the model input files)",Differs by 2,"The 2 extra sites (MAI-00255, TUT-00401) are the ones COUNT_RECONCILIATION.md says were missing from FINAL_COMPLETE"
+NWHI sites,N = 539,539 unit rows,Match,
+"Naso lituratus occupancy, NWHI",0.63 ± <0.01,0.6328 (rerun) / 0.6328 (original FINAL file),Match,87 sites
+"Naso lituratus occupancy, PRIA",0.53 ± 0.05,0.5339 (rerun) / 0.5339 (original FINAL file),Match,262 sites
+"Naso lituratus occupancy, average of 5 regions",0.72 ± 0.03,0.7211 (rerun) / 0.7211 (original FINAL file),Match,"MARI 0.8976, MHI 0.7751, NWHI 0.6328, PRIA 0.5339, SAMOA 0.7662"
+N. lituratus share of NWHI surveys,16%,87/539 = 16.1%,Match,
+N. lituratus share of all surveys,57%,"2,444/4,284 = 57.0%",Match,
+Acanthuridae occupancy on aggregate patch reef (APR+APS),0.81 ± 0.06,0.643 ± 0.038 (rerun and original FINAL file identical),Not reproduced,"Method: mean of per-species means, SE across species, five-family species only; thesis method unknown"
+Acanthuridae occupancy on pavement,0.60 ± 0.05,0.435 ± 0.035 (rerun and original identical),Not reproduced,same caveat
+"Carangidae occupancy, all habitats",0.50 ± 0.05,0.189 ± 0.044 (rerun) / 0.190 (original),Not reproduced,same caveat
+Scaridae occupancy on spur and groove,0.65 ± 0.07,0.505 ± 0.057 (rerun and original identical),Not reproduced,same caveat
+Scaridae occupancy on aggregate patch reef,0.85 ± 0.10,0.637 ± 0.057 (rerun and original identical),Not reproduced,same caveat
+Lutjanidae(+Lethrinidae) on aggregate patch reef,0.69 ± 0.12,Lutjanidae only: 0.627 (rerun) / 0.633 (original),Not comparable,"thesis pools Lethrinidae, which was not rerun"
+Lutjanidae(+Lethrinidae) on pavement,0.36 ± 0.05,Lutjanidae only: 0.320 (rerun and original identical),Not comparable,thesis pools Lethrinidae
+Software,"""R-Presence v13.17""",RPresence 2.15.20 (newest on USGS repository; 2.12/2.13-era Windows build used in 2020-21),Version differs,AIC values still reproduce

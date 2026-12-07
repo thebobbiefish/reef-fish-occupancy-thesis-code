@@ -1,0 +1,6 @@
+REGION,species_rerun,species_in_original_AIC,species_all_models_AIC_match,species_same_top_model,model_fits_compared,model_fits_AIC_match_0p01,species_null_model_match,species_site_psi_match_0p001,species_with_site_rows,median_abs_dpsi_vs_S1
+MARI,94.0,94.0,73.0,93.0,1880.0,1843.0,94.0,91.0,94.0,6.251031914317196e-10
+MHI,53.0,53.0,44.0,51.0,1060.0,1012.0,51.0,52.0,53.0,1.402514910175956e-05
+NWHI,55.0,55.0,44.0,55.0,1100.0,1078.0,55.0,51.0,55.0,9.138081402682019e-09
+PRIA,98.0,98.0,80.0,98.0,1960.0,1920.0,98.0,92.0,98.0,2.672592119834505e-09
+SAMOA,90.0,90.0,78.0,90.0,1800.0,1772.0,90.0,89.0,90.0,6.735202118246519e-10

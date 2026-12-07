@@ -1,0 +1,7 @@
+REGION,species_in_five_families,rerun,identical,minor,same_top_model,different_top_model,models_compared,models_AIC_match_0p01,models_AIC_match_0p5
+MARI,94,94,73,18,93,1,1880.0,1843.0,1871.0
+MHI,54,53,45,7,52,1,1060.0,1031.0,1039.0
+NWHI,55,55,44,10,55,0,1100.0,1078.0,1095.0
+PRIA,99,98,80,16,98,0,1960.0,1920.0,1945.0
+SAMOA,93,90,78,11,90,0,1800.0,1772.0,1797.0
+ALL,395,390,320,62,388,2,7800.0,7644.0,7747.0

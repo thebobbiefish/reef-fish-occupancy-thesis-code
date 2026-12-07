@@ -1,0 +1,189 @@
+## =============================================================================
+## Original thesis file copied from drive/code/SSB_x_Trophic_x_MaxLength_MHI.txt
+## Purpose : Exported one-way ANCOVA output (SSB by family), not an R script.
+## Packages: none (output file)
+## Paths   : historical paths (for example file.choose() or C:/Users/...) are left as they were.
+##           This copy was not rewritten to use THESIS_DIR.
+##           This is a portable copy; the original file was not changed.
+## =============================================================================
+
+One Way Analysis of Covariance	Tuesday, March 30, 2021 18:53:38
+
+Data source: Data 1 in Notebook1
+
+Dependent Variable: SSB_KG_HA 
+
+Group Name 	  N	Missing	Mean	Std Dev	SEM	
+"Acanthuridae"	6464	0	111603.847	360118.897	4479.146	
+"Balistidae"	2522	0	118916.303	329717.912	6565.533	
+"Carangidae"	481	0	364363.056	1389242.403	63344.001	
+"Chaetodontidae"	3385	0	27787.092	147266.170	2531.184	
+"Holocentridae"	340	0	405897.511	1491668.798	80897.099	
+"Labridae"	7663	0	15971.568	74116.895	846.677	
+"Lethrinidae"	280	0	145870.220	356387.339	21298.217	
+"Lutjanidae"	962	0	240704.394	899529.927	29002.009	
+"Mullidae"	2055	0	51933.960	132322.785	2918.964	
+"Pomacentridae"	3883	0	15531.018	102050.820	1637.694	
+"Scaridae"	1585	0	154463.961	487644.352	12248.660	
+"Serranidae"	552	0	144660.695	271783.161	11567.860	
+						
+Total	30172	0	76731.340	381698.104	2197.445	
+
+Normality Test (Shapiro-Wilk): 	Failed	(P < 0.050)
+
+Equal Variance Test (Levene):	Failed	(P < 0.050)
+
+Equal Slopes Test:
+
+The solution to the regression problem for testing equality of slopes is not unique.
+
+Analysis of Equal Slopes Model:
+
+R = 0.250	Rsqr = 0.0623	Adj Rsqr = 0.0619
+
+Analysis of Variance for the Equal Slopes Model:
+Source of Variation	  DF	 SS 	 MS 	  F 	  P 	
+FAMILY	11	6.132E+013	5.575E+012	40.791	<0.001	
+MAX_LENGTH_CM	1	8.429E+013	8.429E+013	616.765	<0.001	
+TROPHIC LEVEL	1	1.872E+012	1.872E+012	13.701	<0.001	
+Residual	30158	4.122E+015	136668536713.665	--	--	
+Total	30171	4.396E+015	145693442814.751	--	--	
+
+
+The differences in the adjusted means among the treatment groups are greater than would be expected by chance; there is a statistically significant difference (P = <0.001). To isolate which group(s) differ most from the others use a multiple comparison procedure. The adjusted means and their statistics are given in the table below.
+
+The coefficient of covariate MAX_LENGTH_CM in the equal slopes regression model is significantly different from zero (P = <0.001). The covariate significantly affects the values of the dependent variable.
+
+The coefficient of covariate TROPHIC LEVEL in the equal slopes regression model is significantly different from zero (P = <0.001). The covariate significantly affects the values of the dependent variable.
+
+Adjusted Means of the Groups:
+Group Name 	Adjusted Mean	Std. Error	95%Conf-L	95%Conf-U	
+"Acanthuridae"	118585.028	7819.358	103258.752	133911.304	
+"Balistidae"	102676.147	7391.039	88189.396	117162.898	
+"Carangidae"	63200.533	20944.163	22149.079	104251.987	
+"Chaetodontidae"	72775.934	7024.045	59008.507	86543.361	
+"Holocentridae"	399764.267	20301.818	359971.838	439556.696	
+"Labridae"	28106.514	5287.828	17742.146	38470.882	
+"Lethrinidae"	25633.605	22570.467	-18605.473	69872.683	
+"Lutjanidae"	89367.005	13853.108	62214.322	116519.689	
+"Mullidae"	14619.599	8832.937	-2693.335	31932.532	
+"Pomacentridae"	92446.952	6635.865	79440.375	105453.530	
+"Scaridae"	109135.067	11972.156	85669.130	132601.004	
+"Serranidae"	11715.101	18131.937	-23824.269	47254.472	
+
+The adjusted means are the predicted values of the dependent variable SSB_KG_HA for each group where each covariate variable is evaluated at the average of its data values.
+
+
+All Pairwise Multiple Comparison Procedures (Holm-Sidak method):
+
+Comparisons for factor: FAMILY
+Comparison	Diff of Means	t	P	P<0.050		
+"Holocentridae" vs. "Labridae"	371657.753	18.129	<0.001	Yes		
+"Holocentridae" vs. "Mullidae"	385144.668	17.767	<0.001	Yes		
+"Holocentrid vs. "Chaetodonti	326988.333	15.471	<0.001	Yes		
+"Holocentrid vs. "Serranidae"	388049.166	14.760	<0.001	Yes		
+"Holocentrid vs. "Pomacentrid	307317.315	14.411	<0.001	Yes		
+"Holocentrid vs. "Balistidae"	297088.120	13.776	<0.001	Yes		
+"Holocentrid vs. "Lutjanidae"	310397.262	12.938	<0.001	Yes		
+"Holocentrid vs. "Acanthurida	281179.239	12.406	<0.001	Yes		
+"Holocentrid vs. "Lethrinidae	374130.662	12.358	<0.001	Yes		
+"Holocentridae" vs. "Scaridae"	290629.200	11.850	<0.001	Yes		
+"Holocentrid vs. "Carangidae"	336563.734	11.785	<0.001	Yes		
+"Balistidae" vs. "Labridae"	74569.633	8.248	<0.001	Yes		
+"Acanthuridae" vs. "Labridae"	90478.514	7.977	<0.001	Yes		
+"Pomacentridae" vs. "Labridae"	64340.439	7.891	<0.001	Yes		
+"Acanthuridae" vs. "Mullidae"	103965.429	7.774	<0.001	Yes		
+"Balistidae" vs. "Mullidae"	88056.548	7.739	<0.001	Yes		
+"Pomacentridae" vs. "Mullidae"	77827.354	6.887	<0.001	Yes		
+"Scaridae" vs. "Mullidae"	94515.468	5.842	<0.001	Yes		
+"Chaetodonti vs. "Labridae"	44669.420	5.754	<0.001	Yes		
+"Scaridae" vs. "Labridae"	81028.553	5.473	<0.001	Yes		
+"Chaetodonti vs. "Mullidae"	58156.335	5.373	<0.001	Yes		
+"Lutjanidae" vs. "Mullidae"	74747.407	4.945	<0.001	Yes		
+"Acanthurida vs. "Serranidae"	106869.926	4.844	<0.001	Yes		
+"Balistidae" vs. "Serranidae"	90961.046	4.705	<0.001	Yes		
+"Lutjanidae" vs. "Labridae"	61260.492	4.334	<0.001	Yes		
+"Scaridae" vs. "Serranidae"	97419.966	4.102	0.002	Yes		
+"Pomacentrid vs. "Serranidae"	80731.851	4.056	0.002	Yes		
+"Lutjanidae" vs. "Serranidae"	77651.904	3.875	0.004	Yes		
+"Acanthurida vs. "Chaetodonti	45809.094	3.864	0.004	Yes		
+"Acanthurida vs. "Lethrinidae	92951.423	3.864	0.004	Yes		
+"Scaridae" vs. "Lethrinidae"	83501.462	3.292	0.035	Yes		
+"Balistidae" vs. "Lethrinidae"	77042.542	3.261	0.038	Yes		
+"Chaetodonti vs. "Serranidae"	61060.832	3.222	0.042	Yes		
+"Balistidae" vs. "Chaetodonti	29900.213	2.918	0.110	No		
+"Pomacentrid vs. "Lethrinidae	66813.347	2.774	0.163	No		
+"Lutjanidae" vs. "Lethrinidae"	63733.400	2.510	0.314	No		
+"Acanthurida vs. "Pomacentrid	26138.075	2.501	0.312	No		
+"Scaridae" vs. "Chaetodonti	36359.134	2.373	0.403	No		
+"Acanthurida vs. "Carangidae"	55384.495	2.330	0.429	No		
+"Carangidae" vs. "Mullidae"	48580.934	2.278	0.463	No		
+"Pomacentrid vs. "Chaetodonti	19671.019	2.184	0.534	No		
+"Carangidae" vs. "Serranidae"	51485.431	2.137	0.564	No		
+"Chaetodonti vs. "Lethrinidae	47142.329	1.971	0.699	No		
+"Scaridae" vs. "Carangidae"	45934.534	1.858	0.777	No		
+"Balistidae" vs. "Carangidae"	39475.614	1.808	0.801	No		
+"Acanthurida vs. "Lutjanidae"	29218.022	1.667	0.879	No		
+"Carangidae" vs. "Labridae"	35094.019	1.658	0.871	No		
+"Acanthurida vs. "Balistidae"	15908.881	1.459	0.949	No		
+"Labridae" vs. "Mullidae"	13486.915	1.438	0.947	No		
+"Carangidae" vs. "Lethrinidae"	37566.928	1.298	0.975	No		
+"Pomacentrid vs. "Carangidae"	29246.420	1.251	0.977	No		
+"Lutjanidae" vs. "Carangidae"	26166.473	1.221	0.977	No		
+"Scaridae" vs. "Pomacentridae"	16688.115	1.168	0.980	No		
+"Lutjanidae" vs. "Chaetodonti	16591.072	1.068	0.987	No		
+"Scaridae" vs. "Lutjanidae"	19768.062	1.021	0.988	No		
+"Balistidae" vs. "Pomacentrid	10229.195	1.012	0.983	No		
+"Labridae" vs. "Serranidae"	16391.412	0.924	0.988	No		
+"Acanthuridae" vs. "Scaridae"	9449.960	0.891	0.985	No		
+"Balistidae" vs. "Lutjanidae"	13309.142	0.864	0.980	No		
+"Lethrinidae" vs. "Serranidae"	13918.504	0.497	0.999	No		
+"Lethrinidae" vs. "Mullidae"	11014.006	0.461	0.998	No		
+"Scaridae" vs. "Balistidae"	6458.920	0.458	0.995	No		
+"Chaetodonti vs. "Carangidae"	9575.401	0.426	0.988	No		
+"Pomacentrid vs. "Lutjanidae"	3079.947	0.189	0.997	No		
+"Mullidae" vs. "Serranidae"	2904.497	0.156	0.985	No		
+"Labridae" vs. "Lethrinidae"	2472.909	0.107	0.915	No		
+
+
+Regression Equations for the Equal Slopes Model:
+There is a significant difference in the intercepts of the dependent variable for these equations since there is a significant difference in the adjusted means of the factor groups (P = <0.001).
+
+Group: "Acanthuridae"
+SSB_KG_HA = -77624.258 + (3859.253 * MAX_LENGTH_CM) + (24967.865 * TROPHIC LEVEL) 
+
+Group: "Balistidae"
+SSB_KG_HA = -93533.139 + (3859.253 * MAX_LENGTH_CM) + (24967.865 * TROPHIC LEVEL) 
+
+Group: "Carangidae"
+SSB_KG_HA = -133008.753 + (3859.253 * MAX_LENGTH_CM) + (24967.865 * TROPHIC LEVEL) 
+
+Group: "Chaetodontidae"
+SSB_KG_HA = -123433.352 + (3859.253 * MAX_LENGTH_CM) + (24967.865 * TROPHIC LEVEL) 
+
+Group: "Holocentridae"
+SSB_KG_HA = 203554.982 + (3859.253 * MAX_LENGTH_CM) + (24967.865 * TROPHIC LEVEL) 
+
+Group: "Labridae"
+SSB_KG_HA = -168102.772 + (3859.253 * MAX_LENGTH_CM) + (24967.865 * TROPHIC LEVEL) 
+
+Group: "Lethrinidae"
+SSB_KG_HA = -170575.681 + (3859.253 * MAX_LENGTH_CM) + (24967.865 * TROPHIC LEVEL) 
+
+Group: "Lutjanidae"
+SSB_KG_HA = -106842.280 + (3859.253 * MAX_LENGTH_CM) + (24967.865 * TROPHIC LEVEL) 
+
+Group: "Mullidae"
+SSB_KG_HA = -181589.687 + (3859.253 * MAX_LENGTH_CM) + (24967.865 * TROPHIC LEVEL) 
+
+Group: "Pomacentridae"
+SSB_KG_HA = -103762.333 + (3859.253 * MAX_LENGTH_CM) + (24967.865 * TROPHIC LEVEL) 
+
+Group: "Scaridae"
+SSB_KG_HA = -87074.218 + (3859.253 * MAX_LENGTH_CM) + (24967.865 * TROPHIC LEVEL) 
+
+Group: "Serranidae"
+SSB_KG_HA = -184494.184 + (3859.253 * MAX_LENGTH_CM) + (24967.865 * TROPHIC LEVEL) 
+
+
+

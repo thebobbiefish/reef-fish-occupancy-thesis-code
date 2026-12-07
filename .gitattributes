@@ -1,0 +1,7 @@
+*.R text eol=crlf
+*.md text eol=crlf
+*.sh text eol=crlf
+*.txt text eol=crlf
+original_scripts/** -text
+refit_check/scripts_original/** -text
+data/** -text

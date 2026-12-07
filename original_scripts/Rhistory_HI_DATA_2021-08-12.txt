@@ -1,0 +1,520 @@
+## =============================================================================
+## Original thesis file copied from drive/code/Rhistory_HI_DATA_2021-08-12.txt
+## Purpose : R console history from Hawaii data work.
+## Packages: many packages appear in the history (exploratory); not a runnable script
+## Paths   : historical paths (for example file.choose() or C:/Users/...) are left as they were.
+##           This copy was not rewritten to use THESIS_DIR.
+##           This is a portable copy; the original file was not changed.
+## =============================================================================
+moven <- svabu(count ~ pforest | observ + pforest + julian + timeday, ovenc,distr = "NB")
+summary(moven)
+drop1(moven, model="det")
+moven2 <- update(moven, . ~ . | . - timeday)
+summary(moven2)
+moven3 <- update(moven2, . ~ . | ., zeroinfl=FALSE)
+summary(moven3)
+BIC(moven, moven2, moven3).
+BIC(moven, moven2, moven3)
+moven <- svocc(count ~ pforest | observ + pforest + julian + timeday, ovenc,distr = "NB")
+## MLE
+m00 <- svocc(W ~ x1 | x1 + x3, datocc,distr="NB")
+## PMLE
+m01 <- svocc(W ~ x1 | x1 + x3, datocc, penalized=TRUE)
+## print
+m00
+## summary
+summary(m00)
+## coefficients
+coef(m00)
+## state (occupancy) model estimates
+coef(m00, "sta")
+## detection model estimates
+coef(m00, "det")
+## compare estimates
+cbind(truth=c(0.6, 0.5, 0.4, -0.5, 0.3),
+mle=coef(m00), pmle=coef(m01))
+View(moven)
+## AIC, BIC
+AIC(m00)
+BIC(m00)
+## log-likelihood
+logLik(m00)
+## variance-covariance matrix
+vcov(m00)
+vcov(m00, model="sta")
+vcov(m00, model="det")
+## confidence intervals
+confint(m00)
+confint(m00, model="sta")
+confint(m00, model="det")
+## fitted values
+## (conditional probability of occurrence given detection history:
+## if W=1, fitted=1,
+## if W=0, fitted=(phi*(1-delta)) / ((1-delta) + phi * (1-delta))
+summary(fitted(m00))
+## estimated probabilities: (phi*(1-delta)) / ((1-delta) + phi * (1-delta))
+summary(m00$estimated.probabilities)
+## probability of detection (delta)
+summary(m00$detection.probabilities)
+## Not run:
+## model selection
+m02 <- svocc(W ~ x1 | x3 + x4, datocc,distr="NB")
+m03 <- drop1(m02, model="det")
+## dropping one term at a time, resulting change in AIC
+m03
+## updating the model
+m04 <- update(m02, . ~ . | . - x4,distr="NB")
+m04
+## automatic model selection
+## part of the model (sta/det) must be specified
+m05 <- svocc.step(m02, model="det")
+summary(m05)
+## nonparametric bootstrap
+m06 <- bootstrap(m01, B=25)
+attr(m06, "bootstrap")
+extractBOOT(m06)
+summary(m06, type="mle")
+summary(m06, type="pmle") ## no SEs! PMLE!!!
+summary(m06, type="boot")
+## vcov
+#vcov(m06, type="mle") ## this does not work with PMLE
+vcov(m06, type="boot") ## this works
+## confint
+confint(m06, type="boot") ## quantile based
+## parametric bootstrap
+## sthis is how observations are simulated
+head(simulate(m01, 5))
+m07 <- bootstrap(m01, B=25, type="param")
+extractBOOT(m07)
+summary(m07)
+ovenc[, c(4:8,10:11)][] <- lapply(ovenc[, c(4:8,10:11)], scale)
+ovenc$count01 <- ifelse(ovenc$count > 0, 1, 0)
+moven <- svocc(count01 ~ pforest | julian + timeday, ovenc,distr="NB")
+summary(moven)
+drop1(moven, model="det")
+moven2 <- update(moven, . ~ . | . - timeday,distr="NB")
+summary(moven)
+BIC(moven, moven2)
+AUC(moven, moven2)
+rocplot(moven)
+rocplot(moven2, col=2, add=TRUE)
+install.packages("FRAGSTATS")
+set.seed(4564)
+R <- 20
+J <- 5
+N <- rpois(R, 10)
+y <- matrix(NA, R, J)
+y[] <- rbinom(R*J, N, 0.5)
+# Fit model
+umf <- unmarkedFramePCount(y=y)
+fm <- pcount(~1 ~1, umf, K=50)
+library(unmarked)
+# Fit model
+umf <- unmarkedFramePCount(y=y)
+fm <- pcount(~1 ~1, umf, K=50)
+View(fm)
+# Estimates of conditional abundance distribution at each site
+(re <- ranef(fm))
+# Best Unbiased Predictors
+bup(re, stat="mean")           # Posterior mean
+bup(re, stat="mode")           # Posterior mode
+confint(re, level=0.9) # 90% CI
+# Plots
+plot(re, subset=site %in% c(1:10), layout=c(5, 2), xlim=c(-1,20))
+View(umf)
+umf@siteCovs
+View(umf)
+umf@y
+fm <- pcount(~1 ~1, umf, K=50,mixture = "ZINB")
+data("databu")
+force(databu)
+data("datocc")
+force(datocc)
+data(oven)
+ovenc <- oven
+ovenc[, c(4:8,10:11)][] <- lapply(ovenc[, c(4:8,10:11)], scale)
+ovenc$count01 <- ifelse(ovenc$count > 0, 1, 0)
+moven <- svocc(count01 ~ pforest | julian + timeday, ovenc)
+summary(moven)
+drop1(moven, model="det")
+moven2 <- update(moven, . ~ . | . - timeday)
+summary(moven)
+View(moven)
+moven[["occurrence.probabilities"]]
+remove(crep_noaa)
+library(detect)
+data(oven)
+ovenc <- oven
+ovenc[, c(4:8,10:11)][] <- lapply(ovenc[, c(4:8,10:11)], scale)
+moven <- svabu(count ~ pforest | observ + pforest + julian + timeday, ovenc,zeroinfl = TRUE,distr = "NB")
+summary(moven)
+drop1(moven, model="det")
+moven2 <- update(moven, . ~ . | . - timeday)
+summary(moven2)
+moven3 <- update(moven2, . ~ . | ., zeroinfl=FALSE)
+summary(moven3)
+BIC(moven, moven2, moven3)
+View(moven)
+moven$fitted.values
+=1-exp(-3.694858)
+1-exp(-3.694858)
+AIC(moven, moven2, moven3)
+moven$detection.probabilities
+moven_occ<-(1-exp(-moven$fitted.values))
+View(moven_occ)
+moven_occ_det<-cbind(moven_occ,moven$detection.probabilities)
+View(moven_occ_det)
+moven[["std.error"]][["det"]]
+library(AICcmodavg)
+species _cand.mods<-list(moven,moven2,moven3)
+species_cand.mods<-list(moven,moven2,moven3)
+aictab(cand.set = species_cand.mods)
+AIC(moven,moven2,moven3)
+aictab(species_cand.mods)
+vvv<-aictab(species_cand.mods)
+?AIC
+install.packages("marked")
+library(marked)
+install.packages("Rmark")
+install.packages("RMark")
+library(RMark)
+library(detect)
+library(data.table)
+library(detect)
+library(dplyr)
+library(AICcmodavg)
+install.packages("Formula")
+install.packages("Formula")
+install.packages("stat4")
+library(Formula)
+library(pbapply)
+install.packages("Rtools")
+install.packages("C:/Users/suare/Desktop/R_Versions/rtools40-x86_64.exe", repos = NULL)
+> install.packages("C:/Users/suare/Desktop/R_Versions/rtools40-x86_64.exe", repos = NULL,type = "source")
+install.packages("C:/Users/suare/Desktop/R_Versions/rtools40-x86_64.exe", repos = NULL,type = "source")
+install.packages("C:/Users/suare/Desktop/R_Versions/rtools40-x86_64.exe", repos = NULL,type = "binary")
+install.packages("Rtool40")
+install.packages("Rtool40")
+PATH="${RTOOLS40_HOME}\usr\bin;${PATH}"
+writeLines('PATH="${RTOOLS40_HOME}\\usr\\bin;${PATH}"', con = "~/.Renviron")
+mhi_trop<-read.csv(file.choose())
+library(data.table)
+library(dplyr)
+library(dbplyr)
+library(ggfortify)
+library(ggExtra)
+library(ggpubr)
+library(shiny)
+library(tidyverse)
+ggplot(mhi_trop,aes(x=MAX_LENGHT_cm,y=STN_SSB,fill=FAMILY))+geom_boxplot(outlier.shape = NA)+coord_cartesian(ylim = c(-1,1))+theme(axis.text.x =element_blank())+labs(x="Family",y="Standing Stock Biomass (kg/Ha)")
+ggplot(mhi_trop,aes(x=MAX_LENGHT_cm,y=Perc_Diff,fill=FAMILY))+geom_boxplot(outlier.shape = NA)+coord_cartesian(ylim = c(-5,5))+labs(x="Max Length (cm)",y="Percent Difference in SSB")
+View(mhi_trop)
+ggplot(mhi_trop,aes(x=NOAA.Est..Area......A.i..,y=Perc_Diff,fill=FAMILY))+geom_boxplot(outlier.shape = NA)+coord_cartesian(ylim = c(-5,5))+labs(x="Max Length (cm)",y="Percent Difference in SSB")
+ggplot(mhi_trop,aes(x=FAMILY,y=Perc_Diff,fill=NOAA.Est..Area......A.i..))+geom_boxplot(outlier.shape = NA)+coord_cartesian(ylim = c(-5,5))+labs(x="Max Length (cm)",y="Percent Difference in SSB")
+ggplot(mhi_trop,aes(x=FAMILY,y=Perc_Diff,fill=CONSUMER_GROUP))+geom_boxplot(outlier.shape = NA)+coord_cartesian(ylim = c(-5,5))+labs(x="Max Length (cm)",y="Percent Difference in SSB")
+ggplot(mhi_trop,aes(x=FAMILY,y=Perc_Diff,fill=CONSUMER_GROUP))+geom_boxplot(outlier.shape = NA)+coord_cartesian(ylim = c(-5,5))+labs(x="Family",y="Percent Difference in SSB")
+ggplot(mhi_trop,aes(x=FAMILY,y=Perc_Diff,fill=CONSUMER_GROUP))+geom_boxplot(outlier.shape = NA)+coord_cartesian(ylim = c(-25,5))+labs(x="Family",y="Percent Difference in SSB")
+load("C:/Users/suare/Desktop/Propsal_v2/Proposal Data/ZINB_MODELS_AICTAB/big data.RData")
+load("C:/Users/suare/Desktop/Propsal_v2/Proposal Data/ZINB_MODELS_AICTAB/big data.RData")
+load("C:/Users/suare/Desktop/Propsal_v2/Proposal Data/ZINB_MODELS_AICTAB/big data.RData")
+load("C:/Users/suare/Desktop/Propsal_v2/Proposal Data/ZINB_MODELS_AICTAB/big data.RData")
+load("C:/Users/suare/Desktop/Propsal_v2/Proposal Data/ZINB_MODELS_AICTAB/big data.RData")
+library(AICcmodavg)
+library(CARS)
+library(data.table)
+library(detect)
+library(dbplyr)
+library(dplyr)
+library(ggplot2)
+library(ggfortify)
+library(ggsci)
+library(ggpubr)
+library(lme4)
+library(rstatix)
+library(tidyverse)
+load("C:/Users/suare/Desktop/Propsal_v2/Proposal Data/ZINB_MODELS_AICTAB/big data.RData")
+load("C:/Users/suare/Desktop/Propsal_v2/Proposal Data/ZINB_MODELS_AICTAB/big data.RData")
+library(AICcmodavg)
+library(detect)
+library(dplyr)
+library(ggplot2)
+library(ggfortify)
+library(ggpubr)
+library(ggsci)
+library(lme4)
+library(rstatix)
+library(selectr)
+library(tidyverse)
+apka_models<-list(apka_mod2,apka_mod3,apka_mod4,apka_mod5,apka_mod6,apka_mod7,apka_mod8,apka_mod9,apka_mod10,apka_mod11,apka_mod12,apka_mod13,apka_mod14,apka_mod15,apka_mod16,apka_mod17,apka_mod18,apka_mod19,apka_mod20)
+apka_test<-lapply(apka_models, mean[fitted.values])
+View(apka_models)
+apka_test<-lapply(apka_models, mean[["fitted.values"]])
+install.packages("MuMIn")
+library(MuMIn)
+summary(model.avg(apka_models,subset=delta<=2))
+options(na.action = "na.fail")
+apka_dredge<-dredge(apka_models,beta = F,evaluate = AICc)
+load("C:/Users/suare/Desktop/Propsal_v2/Proposal Data/ZINB_MODELS_AICTAB/trus_fam.csv")
+load("C:/Users/suare/Desktop/Propsal_v2/Proposal Data/ZINB_MODELS_AICTAB/fan_num_plot.RData")
+trus_fam<-read.csv(file.choose())
+trus_fam<-read.csv(file.choose())
+new_trus<-trus_fam%>%group_by(FAMILY)
+group_split(new_trus)
+group_keys(new_trus)
+split_trus<-split(new_trus,new_trus$FAMILY)
+acan_trus<-split_trus$Acanthuridae
+acan_trus<-aggregate(acan_trus,by=list(acan_trus$NOAA_Sec,acan_trus$SPECIES,acan_trus$ISLAND),mean)
+acan_trus<-acan_trus[-4:-13]
+mull_trus<-split_trus$Mullidae
+mull_trus<-aggregate(mull_trus,by=list(mull_trus$NOAA_Sec,mull_trus$SPECIES,mull_trus$ISLAND),mean)
+mull_trus<-mull_trus[-4:-13]
+balis_trus<-split_trus$Balistidae
+balis_trus<-aggregate(balis_trus,by=list(balis_trus$NOAA_Sec,balis_trus$SPECIES,balis_trus$ISLAND),mean)
+balis_trus<-balis_trus[-4:-13]
+caran_trus<-split_trus$Carangidae
+caran_trus<-aggregate(caran_trus,by=list(caran_trus$NOAA_Sec,caran_trus$SPECIES,caran_trus$ISLAND),mean)
+caran_trus<-caran_trus[-4:-13]
+chaet_trus<-split_trus$Chaetodontidae
+chaet_trus<-aggregate(chaet_trus,by=list(chaet_trus$NOAA_Sec,chaet_trus$SPECIES,chaet_trus$ISLAND),mean)
+chaet_trus<-chaet_trus[-4:-13]
+holo_trus<-split_trus$Holocentridae
+holo_trus<-aggregate(holo_trus,by=list(holo_trus$NOAA_Sec,holo_trus$SPECIES,holo_trus$ISLAND),mean)
+holo_trus<-holo_trus[-4:-13]
+lab_trus<-split_trus$Labridae
+lab_trus<-aggregate(lab_trus,by=list(lab_trus$NOAA_Sec,lab_trus$SPECIES,lab_trus$ISLAND),mean)
+lab_trus<-lab_trus[-4:-13]
+leth_trus<-split_trus$Lethrinidae
+leth_trus<-aggregate(leth_trus,by=list(leth_trus$NOAA_Sec,leth_trus$SPECIES,leth_trus$ISLAND),mean)
+leth_trus<-leth_trus[-4:-13]
+lutj_trus<-split_trus$Lutjanidae
+lutj_trus<-aggregate(lutj_trus,by=list(lutj_trus$NOAA_Sec,lutj_trus$SPECIES,lutj_trus$ISLAND),mean)
+lutj_trus<-lutj_trus[-4:-13]
+poma_trus<-split_trus$Pomacentridae
+poma_trus<-aggregate(poma_trus,by=list(poma_trus$NOAA_Sec,poma_trus$SPECIES,poma_trus$ISLAND),mean)
+poma_trus<-poma_trus[-4:-13]
+scar_trus<-split_trus$Scaridae
+scar_trus<-aggregate(scar_trus,by=list(scar_trus$NOAA_Sec,scar_trus$SPECIES,scar_trus$ISLAND),mean)
+scar_trus<-scar_trus[-4:-13]
+serr_trus<-split_trus$Serranidae
+serr_trus<-aggregate(serr_trus,by=list(serr_trus$NOAA_Sec,serr_trus$SPECIES,serr_trus$ISLAND),mean)
+serr_trus<-serr_trus[-4:-13]
+new_trus<-trus_fam%>%group_by(FAMILY)
+group_split(new_trus)
+group_keys(new_trus)
+split_trus<-split(new_trus,new_trus$FAMILY)
+library(AICcmodavg)
+library(CARS)
+library(data.table)
+library(dplyr)
+library(ggplot2)
+library(ggfortify)
+library(ggExtra)
+library(ggpubr)
+library(ggsci)
+library(ggrepel)
+library(lme4)
+library(plyr)
+library(rstatix)
+library(tidyverse)
+new_trus<-trus_fam%>%group_by(FAMILY)
+group_split(new_trus)
+group_keys(new_trus)
+split_trus<-split(new_trus,new_trus$FAMILY)
+acan_trus<-split_trus$Acanthuridae
+acan_trus<-aggregate(acan_trus,by=list(acan_trus$NOAA_Sec,acan_trus$SPECIES,acan_trus$ISLAND),mean)
+acan_trus<-acan_trus[-4:-13]
+mull_trus<-split_trus$Mullidae
+mull_trus<-aggregate(mull_trus,by=list(mull_trus$NOAA_Sec,mull_trus$SPECIES,mull_trus$ISLAND),mean)
+mull_trus<-mull_trus[-4:-13]
+balis_trus<-split_trus$Balistidae
+balis_trus<-aggregate(balis_trus,by=list(balis_trus$NOAA_Sec,balis_trus$SPECIES,balis_trus$ISLAND),mean)
+balis_trus<-balis_trus[-4:-13]
+caran_trus<-split_trus$Carangidae
+caran_trus<-aggregate(caran_trus,by=list(caran_trus$NOAA_Sec,caran_trus$SPECIES,caran_trus$ISLAND),mean)
+caran_trus<-caran_trus[-4:-13]
+chaet_trus<-split_trus$Chaetodontidae
+chaet_trus<-aggregate(chaet_trus,by=list(chaet_trus$NOAA_Sec,chaet_trus$SPECIES,chaet_trus$ISLAND),mean)
+chaet_trus<-chaet_trus[-4:-13]
+holo_trus<-split_trus$Holocentridae
+holo_trus<-aggregate(holo_trus,by=list(holo_trus$NOAA_Sec,holo_trus$SPECIES,holo_trus$ISLAND),mean)
+holo_trus<-holo_trus[-4:-13]
+lab_trus<-split_trus$Labridae
+lab_trus<-aggregate(lab_trus,by=list(lab_trus$NOAA_Sec,lab_trus$SPECIES,lab_trus$ISLAND),mean)
+lab_trus<-lab_trus[-4:-13]
+leth_trus<-split_trus$Lethrinidae
+leth_trus<-aggregate(leth_trus,by=list(leth_trus$NOAA_Sec,leth_trus$SPECIES,leth_trus$ISLAND),mean)
+leth_trus<-leth_trus[-4:-13]
+lutj_trus<-split_trus$Lutjanidae
+lutj_trus<-aggregate(lutj_trus,by=list(lutj_trus$NOAA_Sec,lutj_trus$SPECIES,lutj_trus$ISLAND),mean)
+lutj_trus<-lutj_trus[-4:-13]
+poma_trus<-split_trus$Pomacentridae
+poma_trus<-aggregate(poma_trus,by=list(poma_trus$NOAA_Sec,poma_trus$SPECIES,poma_trus$ISLAND),mean)
+poma_trus<-poma_trus[-4:-13]
+scar_trus<-split_trus$Scaridae
+scar_trus<-aggregate(scar_trus,by=list(scar_trus$NOAA_Sec,scar_trus$SPECIES,scar_trus$ISLAND),mean)
+scar_trus<-scar_trus[-4:-13]
+serr_trus<-split_trus$Serranidae
+serr_trus<-aggregate(serr_trus,by=list(serr_trus$NOAA_Sec,serr_trus$SPECIES,serr_trus$ISLAND),mean)
+serr_trus<-serr_trus[-4:-13]
+View(fam_avg)
+head(lower_fam)
+head(trus_fam)
+ggscatter(trus_fam,"LATITUDE","perc_diff",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1),ylim=c(0,1))+ geom_hline(yintercept=0)+geom_vline(xintercept = 0)+stat_cor(aes(color = FAMILY), label.x = 3,method = "spearman")
+ggscatter(trus_fam,"LATITUDE","perc_diff",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0)
+ggscatter(trus_fam,"LATITUDE","perc_diff",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0))
+ggscatter(trus_fam,"LATITUDE","perc_diff",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0))
+ggscatter(trus_fam,"LONGITUDE","perc_diff",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0))
+ggscatter(trus_fam,"LONGITUDE","psi",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0))
+ggscatter(trus_fam,"COUNT","psi",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0))
+ggscatter(trus_fam,"COUNT","PSI_N.mix",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0))
+ggscatter(trus_fam,"SSB_kg.Ha","PSI_N.mix",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0))
+ggscatter(trus_fam,"SSB_kg.Ha","X_N.mix",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0))
+ggscatter(trus_fam,"COUNT","X_N.mix",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0))
+ggscatter(trus_fam,"COUNT","p",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0))
+ggscatter(trus_fam,"COUNT","p",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0)+coord_cartesian(xlim=c(0,1),ylim=c(0,1))
+ggscatter(trus_fam,"COUNT","p",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0)+coord_cartesian(xlim=c(0,1),ylim=c(0,1)))
+ggscatter(trus_fam,"COUNT","p",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0)+coord_cartesian(xlim=c(0,1),ylim=c(0,1)))
+ggscatter(trus_fam,"COUNT","p",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1)+geom_vline(xintercept = 0))
+ggscatter(trus_fam,"COUNT","p",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1),ylim = c(0,1))+geom_vline(xintercept = 0)+geom_hline(yintercept = 0))
+ggscatter(trus_fam,"COUNT","p",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(xlim=c(0,1),ylim = c(0,1))+geom_vline(xintercept = 0)+geom_hline(yintercept = 0)
+ggscatter(trus_fam,"COUNT","p",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)+coord_cartesian(ylim = c(0,1))+geom_vline(xintercept = 0)+geom_hline(yintercept = 0)
+ggscatter(trus_fam,"COUNT","p",color = "FAMILY",alpha=0.01,mean.point = TRUE,add = "reg.line")+geom_abline(slope = 1,intercept = 0)
+View(acan_avg)
+View(trus_fam)
+View(new_trus)
+View(new_fam)
+library(AICcmodavg)
+library(data.table)
+library(dplyr)
+library(dbplyr)
+library(detect)
+library(ggplot2)
+library(ggpubr)
+library(ggrepel)
+library(ggsci)
+library(lme4)
+library(MuMIn)
+library(plyr)
+library(rstatix)
+library(tidyr)
+library(tidyverse)
+load("C:/Users/suare/Desktop/Propsal_v2/Proposal Data/ZINB_MODELS_AICTAB/big data.RData")
+AICc.svisit <- function (mod,
+return.K = FALSE, second.ord = TRUE, nobs = NULL,
+...) {
+n <- if (identical(nobs, NULL))
+nobs(mod) else nobs
+LL <- logLik(mod)[1]
+K <- attr(logLik(mod), "df")
+AICc <- if (second.ord == TRUE) {
+-2 * LL + 2 * K * (n/(n - K - 1))
+} else {
+-2 * LL + 2 * K
+}
+if (return.K == TRUE)
+AICc[1] <- K
+AICc
+}
+AICc.svisit(abab_mod10,return.K = FALSE,second.ord = TRUE,nobs = 1134)
+logLik(abab_mod10)
+AICc.svisit(abab_mod10,return.K = TRUE,second.ord = TRUE,nobs = 1134)
+aictab.svisit <- function (cand.set,
+modnames = NULL, second.ord = TRUE, nobs = NULL,
+sort = TRUE, c.hat = 1, ...) {
+if (is.null(modnames)) {
+if (is.null(names(cand.set))) {
+modnames <- paste("Mod", 1:length(cand.set), sep = "")
+warning("\nModel names have been supplied automatically in the table\n")
+} else {
+modnames <- names(cand.set)
+}
+}
+Results <- data.frame(Modnames = modnames)
+Results$K <- unlist(lapply(cand.set, AICc, return.K = TRUE,
+second.ord = second.ord, nobs = nobs, c.hat = c.hat))
+Results$AICc <- unlist(lapply(cand.set, AICc, return.K = FALSE,
+second.ord = second.ord, nobs = nobs, c.hat = c.hat))
+Results$Delta_AICc <- Results$AICc - min(Results$AICc)
+Results$ModelLik <- exp(-0.5 * Results$Delta_AICc)
+Results$AICcWt <- Results$ModelLik/sum(Results$ModelLik)
+if (length(unique(Results$AICc)) != length(cand.set))
+warning("\nCheck model structure carefully as some models may be redundant\n")
+if (second.ord == TRUE && c.hat == 1) {
+Results$LL <- unlist(lapply(X = cand.set, FUN = function(i) extractLL(i)))
+}
+if (second.ord == TRUE && c.hat > 1) {
+colnames(Results) <- c("Modnames", "K", "QAICc", "Delta_QAICc",
+"ModelLik", "QAICcWt")
+LL <- unlist(lapply(X = cand.set, FUN = function(i) extractLL(i)))
+Results$Quasi.LL <- LL/c.hat
+Results$c_hat <- c.hat
+}
+if (second.ord == FALSE && c.hat == 1) {
+colnames(Results) <- c("Modnames", "K", "AIC", "Delta_AIC",
+"ModelLik", "AICWt")
+Results$LL <- unlist(lapply(X = cand.set, FUN = function(i) extractLL(i)))
+}
+if (second.ord == FALSE && c.hat > 1) {
+colnames(Results) <- c("Modnames", "K", "QAIC", "Delta_QAIC",
+"ModelLik", "QAICWt")
+LL <- unlist(lapply(X = cand.set, FUN = function(i) extractLL(i)))
+Results$Quasi.LL <- LL/c.hat
+Results$c_hat <- c.hat
+}
+if (sort) {
+Results <- Results[order(Results[, 4]), ]
+Results$Cum.Wt <- cumsum(Results[, 6])
+}
+else {
+Results$Cum.Wt <- NULL
+}
+class(Results) <- c("aictab", "data.frame")
+return(Results)
+}
+extractLL.svisit <- function (mod, ...) {
+logLik(mod)
+}
+?aictab.svisit
+abab_can<-aictab.svisit(cand.set =abab_models,modnames = NULL,second.ord = TRUE)
+stop()
+aictab.svisit(cand.set =abab_models)
+.
+aictab.svisit(cand.set =abab_models)
+AICc.svisit(abab_mod10,return.K = TRUE,second.ord = TRUE,nobs = 1134)
+logLik(abab_mod10)
+?aictab.svisit
+c
+c
+Q
+Q
+Q
+Q
+aictab.svisit(cand.set =abab_models)
+aictab.svisit(cand.set =abab_models)
+abab_models
+dredge(abab_models)
+View(abab_mod10)
+View(abab_mod_sel)
+View(abab_aic_tab)
+model.avg(abab_aic_tab)
+model.avg(abab_models)
+abab_mod10$link
+View(abab_models)
+abab_models[[1]][["loglik"]]
+extract(abab_models[["logLik"]])
+extractLL.svisit(abab_models)
+abab_mod10
+remove(crep_noaa)
+install.packages("sp")
+install.packages("Rtools")
+install.packages("C:/Users/suare/Desktop/R_Versions/rtools40-x86_64.exe", repos = NULL)
+remove(crep_noaa)
+mhi_right<-read.csv(file.choose())
+mhi_spc_avg<-aggregate(mhi_right,list(SPECIES=mhi_right$SPECIES),FUN="mean")
+View(mhi_right)
+View(mhi_spc_avg)
+setwd("C:/Users/suare/Desktop/Propsal_v2/thesis/HI_DATA")
+getwd()
+write.csv(mhi_spc_avg,file = "mhi_spc_avg.csv")
+mhi_spc_avg<-aggregate(mhi_right,list(SPECIES=mhi_right$SPECIES,TAXON=mhi_right$TAXONNAME),FUN="mean")
+write.csv(mhi_spc_avg,file = "mhi_spc_avg.csv")

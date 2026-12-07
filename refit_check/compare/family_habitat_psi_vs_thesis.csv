@@ -1,0 +1,17 @@
+family,habitat,source,site_species_rows,species,mean_of_species_means,se_across_species,thesis_value
+Acanthuridae,aggregate patch reef (APR/APS),original FINAL files,457,32,0.643,0.038,0.81 ± 0.06
+Acanthuridae,aggregate patch reef (APR/APS),rerun,457,32,0.643,0.038,0.81 ± 0.06
+Acanthuridae,pavement (PAV),original FINAL files,3302,40,0.435,0.035,0.60 ± 0.05
+Acanthuridae,pavement (PAV),rerun,3302,40,0.435,0.035,0.60 ± 0.05
+Carangidae,all habitats,original FINAL files,3011,16,0.19,0.044,0.50 ± 0.05
+Carangidae,all habitats,rerun,3011,16,0.189,0.044,0.50 ± 0.05
+Carangidae,scattered coral/rock (SCR),original FINAL files,9,6,0.224,0.077,"0.27 ± 0.06 (thesis: ""sand with soft coral and rocks"")"
+Carangidae,scattered coral/rock (SCR),rerun,9,6,0.224,0.077,"0.27 ± 0.06 (thesis: ""sand with soft coral and rocks"")"
+Scaridae,spur and groove (SAG),original FINAL files,895,24,0.505,0.057,0.65 ± 0.07
+Scaridae,spur and groove (SAG),rerun,895,24,0.505,0.057,0.65 ± 0.07
+Scaridae,aggregate patch reef (APR/APS),original FINAL files,234,24,0.637,0.057,0.85 ± 0.10
+Scaridae,aggregate patch reef (APR/APS),rerun,234,24,0.637,0.057,0.85 ± 0.10
+Lutjanidae,"aggregate patch reef (APR/APS), thesis value pools Lethrinidae+Lutjanidae",original FINAL files,110,9,0.633,0.043,0.69 ± 0.12
+Lutjanidae,"aggregate patch reef (APR/APS), thesis value pools Lethrinidae+Lutjanidae",rerun,110,9,0.627,0.042,0.69 ± 0.12
+Lutjanidae,"pavement (PAV), thesis pools Lethrinidae+Lutjanidae",original FINAL files,520,9,0.32,0.056,0.36 ± 0.05
+Lutjanidae,"pavement (PAV), thesis pools Lethrinidae+Lutjanidae",rerun,520,9,0.32,0.056,0.36 ± 0.05

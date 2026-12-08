@@ -133,6 +133,10 @@ Versions below are only the ones written in the provided files.
 
 `refit_check/scripts_original/SHA256SUMS.txt` is the SHA-256 list for the scripts in that folder. When I assembled this repository I ran `sha256sum -c` on that file from `refit_check/`. Each named file reported OK: `MARIANA.R`, `NWHI_Base_R-Code.txt`, `NWHI_MERGE.R`, `NWHI_RUN_25AUG2020.R`, `PRIA_CODE.R`, and `Samoa_Code_Run.txt`.
 
+## About this code
+
+I designed the analyses in this repository, including the occupancy model structure, priors, data filtering rules, and model comparisons. Parts of the R and JAGS code were drafted or debugged with help from an AI coding assistant. I reviewed, ran, and checked all of the code against the data and against published methods, and I'm responsible for its correctness. Questions or bug reports are welcome through Issues.
+
 ## License
 
 The code is under the MIT license (see `LICENSE`). The data are NOAA's (see `DATA_NOTICE.md`).

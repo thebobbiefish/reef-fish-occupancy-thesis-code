@@ -1,0 +1,14 @@
+American Samoa parrotfish refit (SCRU, SCSC, SCSI), 2026-12-16 (CST). For Tim comment C514.
+
+R/refit_as_parrotfish_2026-12-16_v3.R  final refit script (v1, v2 failed only in the model-formula self-check; no fits written).
+  Fits SCRU, SCSC, SCSI plus validation species SCSP, SCFO, SCFR with the archived Samoa block structure,
+  20 models, SAMOA_Species_0_1.csv / samoa_unit.csv / samoa_surv.csv, RPresence 2.15.20.
+out/<CODE>/  RPresence outputs in the original file format.
+summary_refit_vs_original_2026-12-16.csv, aic_tables_refit_vs_original_2026-12-16.csv,
+site_level_psi_p_refit_vs_original_2026-12-16.csv  comparison with drive/outputs/SAMOA_MODEL_MERGE.csv and drive/data/SAMOA_FINAL_COMPLETE.csv.
+gof/mb250/  MacKenzie-Bailey GOF, unmarked::parboot, 250 replicates (copy of gof/R/gof_run.R).
+boot/  copies of bootstrap inputs with refit SEs / all-site psi for the three species (allsite..._v2 is the correct one;
+  allsite..._refit3.csv has no psi because of a site-ID mismatch and was not used).
+R/bootstrap_ostar_refit3_2026-12-16_v3.R and _v4_replicates.R  copies of bootstrap_ostar.R (v1/v2 had a syntax error from path edits).
+reliability_screen_refit3_2026-12-16.csv  five criteria applied to the refits.
+ssb_impact_american_samoa_scaridae_2026-12-16.csv  screened Scaridae totals with and without the three species.
